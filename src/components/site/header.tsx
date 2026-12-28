@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
 
 import { Button } from "@/components/ui/button";
 
@@ -20,15 +19,13 @@ type HeaderProps = {
   base?: string;
   nav?: NavItem[];
   cta?: string;
-  /** conteúdo extra antes do botão (ex.: seletor de idioma) */
-  actions?: ReactNode;
 };
 
-export function Header({ base = "", nav = defaultNav, cta = "Baixar agora", actions }: HeaderProps) {
+export function Header({ base = "", nav = defaultNav, cta = "Baixar agora" }: HeaderProps) {
   return (
     <header className="absolute inset-x-0 top-0 z-20 border-b border-white/10">
       <div className="site-container flex h-20 items-center justify-between gap-6">
-        <Link href="/" aria-label="Hoji Ya Henda Express — início">
+        <Link href="/" aria-label="Hoji Ya Henda Express">
           <Image
             src={logo}
             alt="Hoji Ya Henda Express"
@@ -38,7 +35,7 @@ export function Header({ base = "", nav = defaultNav, cta = "Baixar agora", acti
         </Link>
 
         <div className="flex items-center gap-4 sm:gap-8 lg:gap-12">
-          <nav aria-label="Principal" className="hidden md:block">
+          <nav aria-label="Menu" className="hidden md:block">
             <ul className="flex items-center gap-6 lg:gap-10">
               {nav.map((item) => (
                 <li key={item.label}>
@@ -56,8 +53,6 @@ export function Header({ base = "", nav = defaultNav, cta = "Baixar agora", acti
               ))}
             </ul>
           </nav>
-
-          {actions}
 
           {/* leva à secção "Baixe o aplicativo" */}
           <Button variant="glow" asChild>

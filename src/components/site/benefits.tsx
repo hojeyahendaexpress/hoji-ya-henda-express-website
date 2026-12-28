@@ -64,10 +64,10 @@ export function Benefits() {
           {benefits.map((b) => (
             <li
               key={b.title}
-              className="group flex items-start gap-4 rounded-2xl  bg-white p-5 transition-[translate,box-shadow,border-color] duration-500 ease-out hover:-translate-y-1.5 hover:border-transparent hover:shadow-[0_24px_50px_-28px_rgba(17,17,40,0.35)] sm:flex-col sm:gap-0 sm:p-6"
+              className="flex items-start gap-4 rounded-2xl bg-white p-5 sm:flex-col sm:gap-0 sm:p-6"
             >
               <span
-                className={`grid size-12 shrink-0 place-items-center rounded-xl transition-transform duration-500 ease-out group-hover:-rotate-6 group-hover:scale-110 ${b.tint}`}
+                className={`grid size-12 shrink-0 place-items-center rounded-xl ${b.tint}`}
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -83,11 +83,6 @@ export function Benefits() {
                 <p className="mt-2 text-sm leading-relaxed text-muted sm:mt-3 sm:max-w-68">
                   {b.text}
                 </p>
-                {/* linha que cresce no hover, na cor do ícone */}
-                <span
-                  aria-hidden="true"
-                  className={`mt-5 hidden h-0.5 w-8 origin-left scale-x-0 rounded-full bg-current transition-transform duration-500 ease-out group-hover:scale-x-100 sm:block ${b.tint.split(" ")[1]}`}
-                />
               </div>
             </li>
           ))}

@@ -1,35 +1,24 @@
-"use client";
-
 import { Reveal, SplitReveal } from "@/components/motion/reveal";
 import { Header } from "@/components/site/header";
-import { LangSelect, useLang } from "@/components/site/lang-select";
-import { CONTACT_EMAIL, DEVELOPER, policy, type Lang } from "@/lib/privacy-content";
+import { CONTACT_EMAIL, DEVELOPER, policy } from "@/lib/privacy-content";
+
+/* esta página é sempre em inglês */
+const t = policy.en;
 
 export function PrivacyView() {
-  const [lang, setLang] = useLang();
-  const t = policy[lang];
-
   return (
     <>
-      <Header
-        base="/"
-        nav={t.nav}
-        cta={t.cta}
-        actions={<LangSelect lang={lang} onChange={setLang} />}
-      />
-      {/* key: ao trocar de idioma o conteúdo volta a montar e a animar
-          (o SplitText mexe no DOM, por isso não deixamos o React atualizar o texto por cima) */}
-      <PolicyBody key={lang} lang={lang} />
+      <Header base="/" nav={t.nav} cta={t.cta} />
+      <PolicyBody />
     </>
   );
 }
 
-function PolicyBody({ lang }: { lang: Lang }) {
-  const t = policy[lang];
+function PolicyBody() {
   const anchor = (i: number) => `sec-${i + 1}`;
 
   return (
-    <main lang={lang}>
+    <main>
       {/* topo escuro, igual ao hero da página inicial */}
       <section className="bg-lines relative overflow-hidden pt-20 text-white">
         <div className="site-container pb-16 pt-16 md:pb-24 md:pt-24">

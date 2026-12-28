@@ -1,45 +1,105 @@
 import Image from "next/image";
 
 import { FooterName } from "@/components/motion/reveal";
+import type { Lang } from "@/lib/privacy-content";
 import type { ReactNode } from "react";
 
 import logo from "../../../public/images/logo.svg";
 
-const columns: { title: string; links: { label: string; href: string }[] }[] = [
-  {
-    title: "Navegação",
-    links: [
-      { label: "Home", href: "#" },
-      { label: "Sobre", href: "#beneficios" },
-      { label: "Soluções", href: "#como-funciona" },
-      { label: "Expansão", href: "#estilos" },
+type FooterCopy = {
+  tagline: string;
+  navLabel: string;
+  rights: string;
+  madeIn: string;
+  columns: { title: string; links: { label: string; href: string }[] }[];
+};
+
+const copy: Record<Lang, FooterCopy> = {
+  pt: {
+    tagline:
+      "Tudo o que procuras, entregue à tua porta em até 24h. Pagas só quando recebes.",
+    navLabel: "Rodapé",
+    rights: "Todos os direitos reservados.",
+    madeIn: "Feito com ♥ em Luanda, Angola",
+    columns: [
+      {
+        title: "Navegação",
+        links: [
+          { label: "Home", href: "#" },
+          { label: "Sobre", href: "#beneficios" },
+          { label: "Soluções", href: "#como-funciona" },
+          { label: "Expansão", href: "#estilos" },
+        ],
+      },
+      {
+        title: "Empresa",
+        links: [
+          { label: "Equipa", href: "#" },
+          { label: "Contactos", href: "#" },
+        ],
+      },
+      {
+        title: "Ajuda",
+        links: [
+          { label: "Perguntas frequentes", href: "#faq" },
+          { label: "Como funciona", href: "#como-funciona" },
+          { label: "Pagamentos", href: "#faq" },
+          { label: "Baixar a app", href: "#download" },
+        ],
+      },
+      {
+        title: "Legal",
+        links: [
+          { label: "Privacidade", href: "/privacy-policy" },
+          { label: "Eliminar conta", href: "/delete-account" },
+          { label: "Termos", href: "#" },
+        ],
+      },
     ],
   },
-  {
-    title: "Empresa",
-    links: [
-      { label: "Equipa", href: "#" },
-      { label: "Contactos", href: "#" },
+  en: {
+    tagline:
+      "Everything you’re looking for, delivered to your door within 24 hours. You only pay on delivery.",
+    navLabel: "Footer",
+    rights: "All rights reserved.",
+    madeIn: "Made with ♥ in Luanda, Angola",
+    columns: [
+      {
+        title: "Navigation",
+        links: [
+          { label: "Home", href: "#" },
+          { label: "About", href: "#beneficios" },
+          { label: "Solutions", href: "#como-funciona" },
+          { label: "Expansion", href: "#estilos" },
+        ],
+      },
+      {
+        title: "Company",
+        links: [
+          { label: "Team", href: "#" },
+          { label: "Contact", href: "#" },
+        ],
+      },
+      {
+        title: "Help",
+        links: [
+          { label: "FAQ", href: "#faq" },
+          { label: "How it works", href: "#como-funciona" },
+          { label: "Payments", href: "#faq" },
+          { label: "Download the app", href: "#download" },
+        ],
+      },
+      {
+        title: "Legal",
+        links: [
+          { label: "Privacy", href: "/privacy-policy" },
+          { label: "Delete account", href: "/delete-account" },
+          { label: "Terms", href: "#" },
+        ],
+      },
     ],
   },
-  {
-    title: "Ajuda",
-    links: [
-      { label: "Perguntas frequentes", href: "#faq" },
-      { label: "Como funciona", href: "#como-funciona" },
-      { label: "Pagamentos", href: "#faq" },
-      { label: "Baixar a app", href: "#download" },
-    ],
-  },
-  {
-    title: "Legal",
-    links: [
-      { label: "Privacidade", href: "/privacy-policy" },
-      { label: "Eliminar conta", href: "/delete-account" },
-      { label: "Termos", href: "#" },
-    ],
-  },
-];
+};
 
 const socials: { label: string; icon: ReactNode }[] = [
   {
@@ -63,7 +123,8 @@ const socials: { label: string; icon: ReactNode }[] = [
 ];
 
 /** `base`: prefixo dos links de secção ("" na página inicial, "/" nas outras páginas) */
-export function Footer({ base = "" }: { base?: string }) {
+export function Footer({ base = "", lang = "pt" }: { base?: string; lang?: Lang }) {
+  const t = copy[lang];
   return (
     <footer className="relative z-10 mt-auto bg-white">
       <div className="bg-lines bg-lines-plain relative overflow-hidden  text-white [--lines-gap:8.3%] ">
@@ -77,8 +138,7 @@ export function Footer({ base = "" }: { base?: string }) {
                 className="h-auto w-44"
               />
               <p className="mt-5 max-w-xs text-sm leading-relaxed text-on-ink">
-                Tudo o que procuras, entregue à tua porta em até 24h. Pagas só
-                quando recebes.
+                {t.tagline}
               </p>
               <ul className="mt-6 flex gap-4">
                 {socials.map((s) => (
@@ -104,10 +164,10 @@ export function Footer({ base = "" }: { base?: string }) {
 
             {/* colunas de links */}
             <nav
-              aria-label="Rodapé"
+              aria-label={t.navLabel}
               className="grid grid-cols-2 gap-10 sm:grid-cols-4"
             >
-              {columns.map((col) => (
+              {t.columns.map((col) => (
                 <div key={col.title}>
                   <h2 className="text-[0.65rem] font-medium uppercase tracking-[0.14em] text-white/45">
                     {col.title}
@@ -134,8 +194,8 @@ export function Footer({ base = "" }: { base?: string }) {
           </div>
 
           <div className="mt-14 flex flex-col gap-3 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between md:mt-20">
-            <p>© 2026 Hoji Ya Henda Express. Todos os direitos reservados.</p>
-            <p>Feito com ♥ em Luanda, Angola</p>
+            <p>© 2026 Hoji Ya Henda Express. {t.rights}</p>
+            <p>{t.madeIn}</p>
           </div>
         </div>
 

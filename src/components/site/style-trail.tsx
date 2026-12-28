@@ -30,7 +30,6 @@ const categories = ["Mulher", "Homem", "Calçado", "Crianças", "Casa"];
 
 export function StyleTrail() {
   return (
-    // z-10: sobe por cima da galeria, que fica presa (pin) enquanto esta secção entra
     <section
       id="descobrir"
       className="bg-lines bg-lines-plain relative z-10 overflow-hidden text-white [--lines-gap:8.3%]"

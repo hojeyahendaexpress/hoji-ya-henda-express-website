@@ -1,35 +1,25 @@
-"use client";
-
 import Link from "next/link";
 
 import { Reveal, SplitReveal } from "@/components/motion/reveal";
 import { Header } from "@/components/site/header";
-import { LangSelect, useLang } from "@/components/site/lang-select";
 import { guide } from "@/lib/delete-account-content";
-import { CONTACT_EMAIL, type Lang } from "@/lib/privacy-content";
+import { CONTACT_EMAIL } from "@/lib/privacy-content";
+
+/* esta página é sempre em inglês */
+const t = guide.en;
 
 export function DeleteGuideView() {
-  const [lang, setLang] = useLang();
-  const t = guide[lang];
-
   return (
     <>
-      <Header
-        base="/"
-        nav={t.nav}
-        cta={t.cta}
-        actions={<LangSelect lang={lang} onChange={setLang} />}
-      />
-      {/* key: ao trocar de idioma tudo volta a montar (o SplitText mexe no DOM) */}
-      <GuideBody key={lang} lang={lang} />
+      <Header base="/" nav={t.nav} cta={t.cta} />
+      <GuideBody />
     </>
   );
 }
 
-function GuideBody({ lang }: { lang: Lang }) {
-  const t = guide[lang];
+function GuideBody() {
   return (
-    <main lang={lang}>
+    <main>
       {/* topo escuro, igual ao hero da página inicial */}
       <section className="bg-lines relative overflow-hidden pt-20 text-white">
         <div className="site-container pb-16 pt-16 md:pb-24 md:pt-24">
@@ -56,9 +46,9 @@ function GuideBody({ lang }: { lang: Lang }) {
       </section>
 
       <div className="site-container py-14 md:py-20">
-        <TextGuide lang={lang} />
+        <TextGuide />
 
-        <HelpCard lang={lang} />
+        <HelpCard />
       </div>
     </main>
   );
@@ -66,8 +56,7 @@ function GuideBody({ lang }: { lang: Lang }) {
 
 /* ---------- versão só em texto ---------- */
 
-function TextGuide({ lang }: { lang: Lang }) {
-  const t = guide[lang];
+function TextGuide() {
   return (
     <article className="mx-auto max-w-3xl">
       {t.textSections.map((s) => (
@@ -103,8 +92,7 @@ function TextGuide({ lang }: { lang: Lang }) {
 
 /* ---------- ajuda por email (aparece nas duas abas) ---------- */
 
-function HelpCard({ lang }: { lang: Lang }) {
-  const t = guide[lang];
+function HelpCard() {
   return (
     <Reveal className="mx-auto mt-16 max-w-3xl rounded-3xl bg-ink p-8 text-white md:mt-24 md:p-10">
       <h2 className="font-display text-xl md:text-2xl">{t.helpTitle}</h2>

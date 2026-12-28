@@ -15,14 +15,14 @@ export function Hero() {
       {/* pontos de luz: um em baixo à esquerda e outro no canto superior, atrás do menu */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-40 -left-40 size-[34rem] rounded-full bg-white/[0.09] blur-[120px]"
+        className="pointer-events-none absolute -bottom-40 -left-40 size-136 rounded-full bg-white/9 blur-[120px]"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -right-32 -top-48 size-[32rem] rounded-full bg-white/[0.1] blur-[120px]"
+        className="pointer-events-none absolute -right-32 -top-48 size-128 rounded-full bg-white/10 blur-[120px]"
       />
 
-      <div className="site-container relative grid min-h-[calc(100svh-5rem)] items-center gap-10 py-16 lg:min-h-[57rem] lg:grid-cols-[1.1fr_1fr] lg:py-0">
+      <div className="site-container relative grid min-h-[calc(100svh-5rem)] items-center gap-10 py-16 lg:min-h-228 lg:grid-cols-[1.1fr_1fr] lg:py-0">
         <div className="relative z-10 min-w-0 max-w-2xl lg:pt-28">
           <Reveal onLoad delay={0.7} className="flex items-center gap-4">
             <ul className="flex -space-x-2.5" aria-hidden="true">

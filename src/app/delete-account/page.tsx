@@ -6,14 +6,15 @@ import { Footer } from "@/components/site/footer";
 export const metadata: Metadata = {
   title: "Delete your account — Hoji Ya Henda Express",
   description:
-    "Step-by-step guide to delete your Hoji ya Henda Express account and data in the app. Available in English and Portuguese.",
+    "Step-by-step guide to delete your Hoji ya Henda Express account and data in the app.",
 };
 
 export default function DeleteAccountPage() {
   return (
-    <>
+    // o <html> do site é pt; esta página é só em inglês
+    <div lang="en" className="contents">
       <DeleteGuideView />
-      <Footer base="/" />
-    </>
+      <Footer base="/" lang="en" />
+    </div>
   );
 }

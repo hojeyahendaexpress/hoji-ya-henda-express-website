@@ -128,59 +128,6 @@ export function SplitReveal({
   );
 }
 
-/** Galeria: fica presa enquanto a secção seguinte sobe por cima, e escurece. */
-export function GalleryPin({
-  className,
-  children,
-  id,
-}: {
-  className?: string;
-  children: ReactNode;
-  id?: string;
-}) {
-  const ref = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const el = ref.current;
-      if (!el) return;
-      const mm = gsap.matchMedia();
-      mm.add(MOTION, () => {
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: el,
-            start: "bottom bottom",
-            end: "+=100%",
-            pin: true,
-            pinSpacing: false,
-            scrub: true,
-          },
-        });
-        tl.fromTo(
-          "[data-gallery-shade]",
-          { opacity: 0 },
-          { opacity: 1, ease: "none" },
-          0,
-        );
-        tl.fromTo(
-          "[data-gallery-track]",
-          { scale: 1 },
-          { scale: 0.94, ease: "none" },
-          0,
-        );
-      });
-      return () => mm.revert();
-    },
-    { scope: ref },
-  );
-
-  return (
-    <section ref={ref} id={id} className={className}>
-      {children}
-    </section>
-  );
-}
-
 /** Nome gigante do rodapé: sobe de baixo para cima ao chegar ao fim da página. */
 export function FooterName({
   className,
